@@ -1,3 +1,4 @@
+@import url('../04-eye/rift.css');   /* the rift lead-in above it and the jolt on arrival */
 .s-climbing {
   /* --climb-paper, --climb-ink and --climb-tail are set from config by section.js */
   --replay-fg: var(--climb-ink);     /* the shared replay button (core/replay.js), on the cream wall */

@@ -1,5 +1,6 @@
-// Bouldering: the cream climbing scene, last section of the site. The scene itself lives in scene.js,
-// the wipe that leads into it in transition.js, the dark glitching tail below it in tail.js.
+// Bouldering: the cream climbing scene. The scene itself lives in scene.js, the dark glitching tail below it in
+// tail.js. Reached through the rift (its lead-in and transition.js, from sections/04-eye); left through the fish
+// wipe (fish.js) into "more to come".
 import t from './content.js';
 import config from './config.js';
 import { createScene } from './scene.js';
@@ -10,6 +11,7 @@ export const id = 'climbing';
 export const title = t('title');
 // cream at the top (the wall), the site's dark background at the end of the tail
 export const edges = { top: config.paper, bottom: config.tail.dark };
+export { leadIn } from '../04-eye/leadin.js';   // the rift, while the swirl page it belongs to is hidden
 
 export async function mount(root, env) {
   root.style.setProperty('--climb-paper', config.paper);

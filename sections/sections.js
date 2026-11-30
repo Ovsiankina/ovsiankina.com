@@ -9,6 +9,6 @@ export default [
   '01-landing',
   '02-kmr',
   '03-math',
-  '04-eye',
+  // '04-eye',   // the balanki swirl page: hidden for now, kept for later. Its rift and transition lead into bouldering meanwhile
   '05-climbing',
 ];
