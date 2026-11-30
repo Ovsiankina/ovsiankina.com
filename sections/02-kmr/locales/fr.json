@@ -43,7 +43,7 @@
     "title": "De la batterie à chaque actionneur.",
     "paragraphs": [
       "Au plus près du matériel : sur des microcontrôleurs Seeed <em>XIAO</em>, j'ai écrit le firmware qui gère la façon dont la batterie du robot alimente ses capteurs et ses actionneurs, en <em>Rust no-std</em>.",
-      "Par-dessus le support Rust existant de la carte, j'ai construit la <em>couche de confort</em> : ses capteurs (microphone, gyroscope et accéléromètre) s'utilisent facilement via <em>USB</em>, <em>UART</em> et <em>Bluetooth</em>."
+      "Par-dessus le support Rust existant de la puce, j'ai construit une <em>couche de confort</em> qui rend les capteurs de la carte (microphone, gyroscope et accéléromètre) faciles à utiliser via <em>USB</em>, <em>UART</em> et <em>Bluetooth</em>."
     ],
     "stack": [
       "no-std",

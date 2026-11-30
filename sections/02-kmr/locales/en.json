@@ -43,7 +43,7 @@
     "title": "From the battery to every actuator.",
     "paragraphs": [
       "Closer to the metal: on Seeed <em>XIAO</em> microcontrollers, I wrote the firmware that manages how the robot's battery powers its sensors and actuators, in <em>no-std Rust</em>.",
-      "On top of the board's existing Rust support, I built the <em>convenience layer</em>: its sensors (microphone, gyroscope and accelerometer) are easy to use over <em>USB</em>, <em>UART</em> and <em>Bluetooth</em>."
+      "On top of the chip's existing Rust support, I built a <em>convenience layer</em> that makes the board's sensors (microphone, gyroscope and accelerometer) easy to use over <em>USB</em>, <em>UART</em> and <em>Bluetooth</em>."
     ],
     "stack": [
       "no-std",
