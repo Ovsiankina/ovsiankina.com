@@ -1,0 +1,20 @@
+/* "More to come": bouldering's cream wall and the words in Pilowlava, nothing else.
+   --more-paper and --more-ink are set from config.js by section.js */
+/* Pilowlava Regular by Anton Moglia & Jérémy Landes (Studio Triple), SIL Open Font License 1.1: assets/OFL.txt.
+   From gitlab.com/StudioTriple/pilowlava (Fonts/webfonts). The 3D version is the BOULDERING title's mesh. */
+@font-face {
+  font-family: 'Pilowlava';
+  src: url('assets/Pilowlava-Regular.woff2') format('woff2');
+  font-display: block;   /* never flash the fallback: the words are all there is */
+}
+.s-more {
+  display: grid; place-items: center;
+  height: calc(100 * var(--sh));
+  padding: 0 16px; box-sizing: border-box;
+  background: var(--more-paper); color: var(--more-ink);
+}
+.s-more .words {
+  margin: 0; text-align: center; text-wrap: balance;
+  font: clamp(40px, 11vw, 150px)/1 'Pilowlava', 'Space Grotesk', sans-serif;
+  text-transform: uppercase;
+}
