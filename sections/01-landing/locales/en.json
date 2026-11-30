@@ -10,7 +10,7 @@
     "bad": "photo: expected a number from 0 to 1000, got \"{{arg}}\""
   },
   "label": "CV",
-  "role": "Sole software architect and lead engineer, embedded and real-time",
+  "role": "Software architect and lead engineer, embedded and real-time",
   "avail": "Currently at KM-RoBoTa, aiming to continue my studies at ETH Zurich.",
   "left": [
     {
