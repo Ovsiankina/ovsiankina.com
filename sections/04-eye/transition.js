@@ -1,13 +1,14 @@
-// Into the swirl page, through the eye. Knows nothing of the page it starts from:
+// The rift transition: into the swirl page (bouldering while that page is hidden). Knows nothing of the page it starts from:
 // RISE   (via 'jump' only) the horizon glow rises over the frozen screen (transparent where it is still dark).
 //        Walked into (via 'scroll'), the frozen screen already IS the fully grown glow: the lead-in, held for its
 //        dwell by the core. The same glow, opaque over the lead-in purple, picks up from there with the flood.
 // FLOOD  it overexposes through its dithered steps to pure white while the whole screen shakes harder and harder
-// EYE    on the white, one monstrous ASCII eye appears, cracks open, stares, snaps shut
+// EYE    COMMENTED OUT FOR NOW (kept, with eye.js, to bring back): on the white, one monstrous ASCII eye appears,
+//        cracks open, stares, snaps shut. Without it the flood goes straight to the collapse.
 // COLLAPSE  the white shuts toward the eye line with ragged pixel edges and a Bayer band, the swirl page is under it
 import config from './config.js';
 import { getGlow, rgb01 } from './glow.js';
-import { createEye, eyeTimeline } from './eye.js';
+// import { createEye, eyeTimeline } from './eye.js';   // EYE, commented out for now
 
 const { PIX, T } = config;
 const clamp01 = x => Math.min(1, Math.max(0, x));
@@ -55,9 +56,12 @@ function renderSeam(white, seam, seamCtx, k, now) {
 
 // resolves when the jolt is over, so a freeze taken right after never bakes its offset into the copy
 function shakeRoot(root) {
-  root.classList.remove('shake'); void root.offsetWidth; root.classList.add('shake');   // section.js drops it on animationend
+  root.classList.remove('rift-shake'); void root.offsetWidth; root.classList.add('rift-shake');   // rift.css
   return new Promise(res => {
-    const done = () => { clearTimeout(timer); root.removeEventListener('animationend', done); res(); };
+    const done = e => {
+      if (e && e.target !== root) return;                // an animation inside the section, not the jolt
+      clearTimeout(timer); root.removeEventListener('animationend', done); root.classList.remove('rift-shake'); res();
+    };
     const timer = setTimeout(done, 600);
     root.addEventListener('animationend', done);
   });
@@ -69,12 +73,13 @@ export async function play(t) {
   const base = walked ? rgb01(config.leadIn.bg) : undefined;   // opaque, as in the lead-in
   const white = document.createElement('div');
   white.style.cssText = `position:absolute;inset:0;background:${config.colors.paper};display:flex;align-items:center;justify-content:center;overflow:hidden;`;
-  const pre = document.createElement('pre');
-  pre.style.cssText = `margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;color:${config.colors.ink};white-space:pre;letter-spacing:0;line-height:1;font-weight:500;`;
+  // EYE, commented out for now: the <pre> it is drawn into
+  // const pre = document.createElement('pre');
+  // pre.style.cssText = `margin:0;font-family:'JetBrains Mono',ui-monospace,monospace;color:${config.colors.ink};white-space:pre;letter-spacing:0;line-height:1;font-weight:500;`;
   const seam = document.createElement('canvas');
   seam.style.cssText = 'position:absolute;left:0;top:0;pointer-events:none;image-rendering:pixelated;';
   const seamCtx = seam.getContext('2d');
-  white.append(pre, seam);
+  white.append(/* pre, (EYE) */ seam);
 
   if (reduced) {
     const { fadeIn, fadeOut } = config.reduced;
@@ -99,10 +104,11 @@ export async function play(t) {
     glow.draw(performance.now() / 1000, walked ? 1 : 0, walked ? 1 : 0, 0, base);   // wipe the previous run's last frame before it shows
   }
   layer.appendChild(white);
-  const eye = createEye(pre, config.variant);
-  let fontOk = false;
-  (document.fonts ? document.fonts.load("500 14px 'JetBrains Mono'").catch(() => {}) : Promise.resolve()).then(() => { fontOk = true; });
-  const size = () => [layer.clientWidth || innerWidth, layer.clientHeight || innerHeight];
+  // EYE, commented out for now: the eye and the font its glyphs wait for
+  // const eye = createEye(pre, config.variant);
+  // let fontOk = false;
+  // (document.fonts ? document.fonts.load("500 14px 'JetBrains Mono'").catch(() => {}) : Promise.resolve()).then(() => { fontOk = true; });
+  // const size = () => [layer.clientWidth || innerWidth, layer.clientHeight || innerHeight];   // EYE: its layout size
   const shaken = walked && glow ? [] : [...ghost.children];   // walked in: the opaque glow covers the ghost, it alone shakes (as in the original)
   const shake = tf => {
     if (glow) glow.canvas.style.transform = tf;
@@ -110,8 +116,9 @@ export async function play(t) {
   };
 
   let state = walked ? 'flood' : 'rise', start = performance.now(), raf = 0;
-  const onResize = () => { if (state === 'eyes') eye.layout(...size()); };
-  addEventListener('resize', onResize);
+  // EYE, commented out for now: the eye follows the screen size
+  // const onResize = () => { if (state === 'eyes') eye.layout(...size()); };
+  // addEventListener('resize', onResize);
 
   await new Promise(resolve => {
     // returns true once the white has shut
@@ -130,19 +137,21 @@ export async function play(t) {
         if (!glow || glow.lost()) { white.hidden = false; white.style.opacity = F; }   // no WebGL (or lost mid-run): plain fade to white
         const amp = config.shake * k * k;
         shake(`translate(${(Math.random() - 0.5) * amp}px, ${(Math.random() - 0.5) * amp}px)`);
-        if (k >= 1 && fontOk) {
+        if (k >= 1 /* && fontOk (EYE) */) {
           shake('');
           ghost.style.visibility = 'hidden';
           if (glow) glow.canvas.style.visibility = 'hidden';
-          eye.layout(...size());
+          // eye.layout(...size());   // EYE
           white.hidden = false; white.style.opacity = '';
-          pre.textContent = '';
-          state = 'eyes'; start = now;
+          // pre.textContent = '';    // EYE
+          // state = 'eyes'; start = now;   // EYE: the flood used to hand over to the eye
+          state = 'collapse'; start = now;
         }
-      } else if (state === 'eyes') {
-        const st = eyeTimeline(now - start);
-        if (st === 'collapse') { state = 'collapse'; start = now; }
-        else eye.render(st);
+      // EYE, commented out for now: the eye opens, stares and snaps shut, then hands over to the collapse
+      // } else if (state === 'eyes') {
+      //   const st = eyeTimeline(now - start);
+      //   if (st === 'collapse') { state = 'collapse'; start = now; }
+      //   else eye.render(st);
       } else if (state === 'collapse') {
         const k = clamp01((now - start) / T.collapse);
         renderSeam(white, seam, seamCtx, k, now);
@@ -153,7 +162,7 @@ export async function play(t) {
       }
       return false;
     }
-    const finish = () => { cancelAnimationFrame(raf); removeEventListener('resize', onResize); resolve(); };
+    const finish = () => { cancelAnimationFrame(raf); /* removeEventListener('resize', onResize); (EYE) */ resolve(); };
     // every frame goes through the guard, so a throw can never leave the core waiting forever
     const tick = now => {
       let done = true;

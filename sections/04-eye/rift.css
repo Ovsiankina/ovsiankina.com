@@ -1,0 +1,14 @@
+/* The rift (leadin.js) and the jolt that ends its transition (transition.js): imported by the style.css of every
+   section using them (the swirl page, bouldering while that page is hidden). */
+/* the landing jolt once the white has shut */
+.rift-shake { animation: rift-shake 0.28s steps(2) 1; }
+@keyframes rift-shake {
+  0% { transform: translate(6px, -4px); } 25% { transform: translate(-5px, 3px); }
+  50% { transform: translate(3px, 2px); } 75% { transform: translate(-2px, -1px); } 100% { transform: none; }
+}
+
+/* the lead-in: the original's end screen, the horizon glow growing in it (colours from config.leadIn);
+   once the transition has played it folds into a short purple break, glow gone */
+.rift-leadin { height: calc(100 * var(--sh)); overflow: hidden; background: var(--leadin-bg); }
+.rift-leadin.folded { height: var(--leadin-folded); }
+.rift-leadin .glow { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
