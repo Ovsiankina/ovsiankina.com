@@ -11,7 +11,6 @@ python3 -m http.server 8000   # then open http://localhost:8000/
 - `index.html`, `core/`: the shell. Stacks the sections in one scrolling page, plays transitions, admin shell.
 - `core/vendor/i18next.js`: i18next 26.5.12, its ES module build copied unchanged from npm (no build step, no CDN).
 - `sections/sections.js`: the section order.
-- `mostoslavsky/`: the separate one-page site of mostoslavsky.com (see below), not part of this page.
 - `sections/NN-name/`: one folder per section.
   - `locales/en.json`, `locales/fr.json`: the text, in English and French
   - `content.js`: loads them as the section's i18next namespace (named after its `id`) and exports its `t`
@@ -41,8 +40,10 @@ Press `~` anywhere. `help` lists the commands. `ls` lists the sections with thei
 
 ## mostoslavsky.com
 
-`mostoslavsky.com` (the misspelling search engines autocorrect to) is its own small site, so it shows up for the "y" spelling: `mostoslavsky/` is its whole web root, served by Caddy on its own. It is deployed alone (`git archive HEAD mostoslavsky | tar -x --strip-components=1` into its web root), so nothing in it may point outside the folder: it carries its own copy of what it uses from the landing (the construction, the photo dither, two photos). One screen: the landing cut down, the name spelled with a y ("also written Mostoslavski"), a short CV, and in the download square a "see the full CV" link to `https://mostoslavski.com/?from=mostoslavsky`, which plays the intro below. Its own title, description, `robots.txt` and `sitemap.xml`; its canonical is itself, never mostoslavski.com, or search engines would fold it into the main site. The main page's footer links back to it.
+`mostoslavsky.com` (and `www.`) redirects here with a 301 to `https://mostoslavski.com/?from=mostoslavsky`, which plays the intro below. The redirect is an Infomaniak web redirection on the domain (Infomaniak manager, mostoslavsky.com, Web Redirections), not in this repo; it replaced the domain's A records, its mail records are untouched.
+
+One domain for both spellings, on purpose. For a while mostoslavsky.com was its own small page, so it would show up for the "y" spelling; but Google autocorrects "Mostoslavski" to "Mostoslavsky" (the more common name), so that page outranked this one for searches of the right spelling, and two results for one name were confusing. Now this page answers to the y spelling itself: the title and description name both, the static header in `index.html` and the footer say "also written / sometimes spelled Mostoslavsky", the JSON-LD lists both as `alternateName`. The 301 hands mostoslavsky.com's ranking over to this page.
 
 ## mostoslavsky.com intro
 
-`core/intro.js`. With `?from=mostoslavsky` (the "see the full CV" link of mostoslavsky.com) the page opens on black: "mostoslavsky" dithers in, its y travels cell by cell into an i, the name dithers out, then the black dissolves away and uncovers the landing, whose own intro starts then. The page loads underneath meanwhile; an inline guard at the top of `index.html`'s `<head>` keeps it hidden until the canvas covers it. The query is removed on start, so a reload doesn't replay it. Click, tap, wheel or any key ends it. It plays only from that query (typing it by hand works too) or `intro` in the shell, never under reduced motion.
+`core/intro.js`. With `?from=mostoslavsky` (the mostoslavsky.com redirect) the page opens on black: "mostoslavsky" dithers in, its y travels cell by cell into an i, the name dithers out, then the black dissolves away and uncovers the landing, whose own intro starts then. The page loads underneath meanwhile; an inline guard at the top of `index.html`'s `<head>` keeps it hidden until the canvas covers it. The query is removed on start, so a reload doesn't replay it. Click, tap, wheel or any key ends it. It plays only from that query (typing it by hand works too) or `intro` in the shell, never under reduced motion.
