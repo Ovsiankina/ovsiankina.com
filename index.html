@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>David Mostoslavski</title>
-<meta name="description" content="David Mostoslavski: embedded and real-time software engineer, specialised in robotics. Software architect at KM-RoBoTa, lead author of an IEEE paper on static dispatch in Rust.">
+<title>David Mostoslavski (Mostoslavsky), embedded and real-time software engineer</title>
+<meta name="description" content="David Mostoslavski (also written Mostoslavsky): embedded and real-time software engineer, specialised in robotics. Software architect at KM-RoBoTa, lead author of an IEEE paper on static dispatch in Rust.">
 <!-- mostoslavski.ch redirects here, and so does mostoslavsky.com (301 to ?from=mostoslavsky, which plays the
      intro). One domain for both spellings: this page carries the y spelling itself (title, description, the static
      header below, the footer) so it answers when search engines autocorrect "Mostoslavski" to "Mostoslavsky" -->
@@ -12,7 +12,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:url" content="https://mostoslavski.com/">
 <meta property="og:title" content="David Mostoslavski">
-<meta property="og:description" content="Embedded and real-time software engineer, specialised in robotics.">
+<meta property="og:description" content="Embedded and real-time software engineer, specialised in robotics. Also written Mostoslavsky.">
 <meta property="og:image" content="https://mostoslavski.com/sections/01-landing/assets/photos/01.jpg">
 <script type="application/ld+json">
 {
@@ -44,17 +44,21 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Silkscreen&family=Space+Grotesk:wght@400;500&display=swap">
 <link rel="stylesheet" href="core/base.css">
-<noscript><style>.site-footer.pending { visibility: visible; }</style></noscript>
+<noscript><style>.site-footer.pending { visibility: visible; } .static-cv { display: block; }</style></noscript>
 </head>
 <body>
+<!-- the landing's words as plain HTML, for crawlers that read the page before running its scripts (Google indexes
+     that first and renders the JS later) and for readers without JS. Out of noscript, which crawlers weigh less;
+     hidden by base.css, shown by the noscript style above. Only words the page shows itself (the landing, the footer) -->
+<header class="static-cv">
+  <h1>David Mostoslavski</h1>
+  <p>Also written Mostoslavsky.</p>
+  <p>Embedded and real-time software engineer, specialised in robotics. Software architect and lead engineer at KM-RoBoTa SA, Renens. Lead author of <em>Static and Dynamic Dispatch in Robotics Control Loops: A Practical Performance Study in Rust</em> (IEEE, 2026).</p>
+</header>
 <main id="site"></main>
 <footer class="site-footer pending">
   <p class="words">Sometimes spelled Mostoslavsky.</p>
 </footer>
-<noscript>
-  <h1>David Mostoslavski</h1>
-  <p>Embedded and real-time software engineer, specialised in robotics. Software architect and lead engineer at KM-RoBoTa SA, Renens. Lead author of <em>Static and Dynamic Dispatch in Robotics Control Loops: A Practical Performance Study in Rust</em> (IEEE, 2026).</p>
-</noscript>
 <script type="module" src="core/site.js"></script>
 </body>
 </html>

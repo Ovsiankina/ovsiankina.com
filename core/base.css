@@ -24,6 +24,10 @@ html.locked { overflow: hidden; overscroll-behavior: none; }
 .site-footer.pending { visibility: hidden; }
 .site-footer p { margin: 0; }
 
+/* index.html's plain-HTML copy of the landing's words, for crawlers and readers without JS: the sections show them
+   once the scripts run, so it stays hidden then (index.html's noscript style shows it) */
+.static-cv { display: none; max-width: 40em; margin: 0 auto; padding: 32px 16px; color: #ebe7de; font: 15px/1.6 "Space Grotesk", system-ui, sans-serif; }
+
 /* the replay button every section uses (core/replay.js); place it inside a positioned box */
 /* framed like the top bar's switches below, and lit on hover like their selected side. Colours come from the section:
    --replay-fg (words, and the fill on hover), --replay-line (frame), --replay-bg, --replay-on (words on hover) */
